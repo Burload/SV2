@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mariah ❤️</title>
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #1a001a, #000000);
+    color: #fff;
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Pantalla contraseña */
+#login {
+    text-align: center;
+}
+
+input {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    background: #ff2e63;
+    color: white;
+    cursor: pointer;
+}
+
+#contenido {
+    display: none;
+    text-align: center;
+    position: relative;
+}
+
+.heart-main {
+    font-size: 90px;
+    animation: heartbeat 1.2s infinite;
+}
+
+#contador {
+    margin-top: 20px;
+    font-size: 26px;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* Corazones flotando */
+.floating-heart {
+    position: absolute;
+    color: #ff4d6d;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+    <h2>Introduce la contraseña 💌</h2>
+    <input type="password" id="password">
+    <br>
+    <button onclick="checkPassword()">Entrar</button>
+</div>
+
+<div id="contenido">
+    <div class="heart-main">❤️</div>
+    <h1>Mariah</h1>
+    <h2>Desde el 29/06/2023</h2>
+    <div id="contador"></div>
+</div>
+
+<audio id="music" loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function checkPassword() {
+    const pass = document.getElementById("password").value;
+    if(pass === "ManuTQM1@") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("contenido").style.display = "block";
+        document.getElementById("music").play();
+        iniciarCorazones();
+    } else {
+        alert("Contraseña incorrecta 💔");
+    }
+}
+
+const fechaInicio = new Date("2023-06-29T00:00:00").getTime();
+
+function actualizarContador() {
+    const ahora = new Date().getTime();
+    const diferencia = ahora - fechaInicio;
+
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+    const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+    document.getElementById("contador").innerHTML =
+        dias + " días ❤️ " +
+        horas + " horas ❤️ " +
+        minutos + " minutos ❤️ " +
+        segundos + " segundos";
+}
+
+setInterval(actualizarContador, 1000);
+
+function iniciarCorazones() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
